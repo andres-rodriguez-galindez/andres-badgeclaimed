@@ -72,6 +72,8 @@
   .fixes li{margin:.4em 0}
   .calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:.95rem}
   .calc input{width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right}
+  .calc input[aria-invalid="true"]{border-color:#b3261e;outline-color:#b3261e;background:#fdecea}
+  .calc-err{margin:8px 0 0;color:#b3261e;font-size:.88rem;font-weight:600}
   .funnel{display:grid;gap:6px;margin-top:10px}
   .bar{background:var(--brand);color:#fff;border-radius:8px;padding:7px 10px;font-weight:600;font-size:.9rem;white-space:nowrap;min-width:fit-content;transition:width .3s}
   .foot{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
@@ -195,10 +197,12 @@
         <label>% que acepta reunión <input type="number" id="c1" value="50" min="0" max="100"></label>
         <label>% que arranca piloto <input type="number" id="c2" value="50" min="0" max="100"></label>
         <label>% que pasa a Pro <input type="number" id="c3" value="50" min="0" max="100"></label>
+        <p class="calc-err" id="calcErr" role="alert" hidden></p>
       </div>
       <div class="funnel" id="funnel" aria-live="polite"></div>
     </div>
   </div>
+  <p class="note">Validación corregida en vivo durante el video, 7 de diciembre de 2026</p>
 </section>
 
 <!-- proyectos -->
@@ -306,11 +310,27 @@
   };
 
   // embudo
+  function porcentajeValido(campo){
+    var x=campo.value.trim();
+    return x!==''&&isFinite(+x)&&+x>=0&&+x<=100;
+  }
   function embudo(){
+    var f=document.getElementById('funnel'),err=document.getElementById('calcErr');
+    var malos=[1,2,3].filter(function(i){
+      var campo=document.getElementById('c'+i),ok=porcentajeValido(campo);
+      campo.setAttribute('aria-invalid',ok?'false':'true');
+      return !ok;
+    });
+    if(malos.length){
+      err.textContent='Los porcentajes deben estar entre 0 y 100. Corrige el dato marcado en rojo.';
+      err.hidden=false;f.innerHTML='';
+      return;
+    }
+    err.hidden=true;
     var v=[0,1,2,3].map(function(i){return Math.max(0,+document.getElementById('c'+i).value||0)});
     var r=v[0],m=r*v[1]/100,p=m*v[2]/100,c=p*v[3]/100;
     var filas=[['Contactados',r],['Reuniones',m],['Pilotos',p],['Clientes Pro',c]];
-    var f=document.getElementById('funnel');f.innerHTML='';
+    f.innerHTML='';
     filas.forEach(function(x){
       var d=document.createElement('div');d.className='bar';
       d.style.width=Math.max(18,r?x[1]/r*100:0)+'%';
