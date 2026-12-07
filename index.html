@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba práctica BadgeClaimed | Andres Rodriguez</title>
+<style>
+  :root{
+    --bg:#f6f5fb; --card:#ffffff; --ink:#1b1830; --muted:#5d5875; --line:#e4e1ef;
+    --brand:#5b2bd6; --brand-soft:#efe9ff; --ok:#167a4a; --ok-soft:#e5f5ec; --warn:#a14b00; --warn-soft:#fff1e3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{position:sticky;top:0;z-index:5;background:rgba(246,245,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .top{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .who{font-weight:700}
+  .who small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem}
+  nav button[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .rec{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+  .rec button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);min-width:7.5em}
+  .clock.over{color:#b3261e}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+  section{display:none}
+  section.on{display:block;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:.3em 0 .4em}
+  h2{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.2;margin:.3em 0 .6em}
+  h3{margin:0 0 .4em;font-size:1.05rem}
+  p.lead{font-size:1.1rem;color:var(--muted);max-width:60ch}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card.brand{background:var(--brand-soft);border-color:#d9cdfb}
+  .card.ok{background:var(--ok-soft);border-color:#bfe3cf}
+  .card.warn{background:var(--warn-soft);border-color:#f3d2b0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);margin-bottom:8px}
+  .tag.v{background:#dff3e8;color:var(--ok)}
+  .tag.i{background:#fff0dc;color:var(--warn)}
+  ul{padding-left:1.1em;margin:.3em 0}
+  li{margin:.25em 0}
+  .steps{display:grid;gap:10px;counter-reset:s}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .step::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700}
+  .step[aria-expanded="true"]{border-color:var(--brand)}
+  .step .more{display:none;color:var(--muted);margin-top:6px}
+  .step[aria-expanded="true"] .more{display:block}
+  .big{font-size:2.2rem;font-weight:800;line-height:1}
+  .muted{color:var(--muted)}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 14px}
+  .toggle button{border:0;background:var(--card);padding:8px 14px;cursor:pointer;font:inherit}
+  .toggle button[aria-pressed="true"]{background:var(--brand);color:#fff}
+  .form{display:grid;gap:8px}
+  .field{border:1px dashed var(--line);border-radius:10px;padding:9px 12px;background:#fbfaff;display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
+  .field.req{border-style:solid}
+  .field.moved{opacity:.45;text-decoration:line-through}
+  .field small{color:var(--muted)}
+  .calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:.95rem}
+  .calc input{width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right}
+  .funnel{display:grid;gap:6px;margin-top:10px}
+  .bar{background:var(--brand);color:#fff;border-radius:8px;padding:7px 10px;font-weight:600;font-size:.9rem;white-space:nowrap;min-width:fit-content;transition:width .3s}
+  .foot{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+  .foot button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:10px;cursor:pointer;font:inherit}
+  .foot button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .note{font-size:.82rem;color:var(--muted);margin-top:10px}
+  .tl{display:grid;gap:8px}
+  .tl div{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:.93rem}
+  .tl b{color:var(--brand)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .links a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid #d9cdfb;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:.9rem;text-decoration:none}
+  .links a:hover{background:var(--brand);color:#fff}
+  .who a{color:var(--brand);text-decoration:none}
+  .who a:hover{text-decoration:underline}
+  kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:.8rem;background:var(--card)}
+  @media (max-width:700px){nav{margin-left:0}.rec{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="who">Andres Rodriguez Galindez<small>Prueba práctica · Product Manager SaaS · BadgeClaimed · <a href="https://andres-rodriguez.pages.dev" target="_blank" rel="noopener">Portafolio</a> · <a href="https://www.linkedin.com/in/andresgalindez/" target="_blank" rel="noopener">LinkedIn</a></small></div>
+    <nav aria-label="Partes de la prueba" id="nav"></nav>
+    <div class="rec" aria-live="polite">
+      <button id="recBtn" type="button" title="Cronómetro para grabar el video">Iniciar cronómetro</button>
+      <span class="clock" id="clock">0:00 / 6:00</span>
+      <span id="target"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 0 -->
+<section data-t="Inicio" data-s="20">
+  <div class="kicker">Prueba práctica</div>
+  <h1>Cuatro respuestas, una idea<br>que conecta todo</h1>
+  <p class="lead">El que paga en BadgeClaimed es quien emite la credencial. Por eso miro el producto desde la institución que lo compra y desde la persona que lo recibe y lo comparte.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <button class="step" data-go="1" aria-expanded="false"><div><h3>IA en desarrollo</h3><div class="muted">Una tarea real resuelta con Claude Code y cómo la verifiqué</div></div></button>
+    <button class="step" data-go="2" aria-expanded="false"><div><h3>Experiencia en SaaS</h3><div class="muted">Folio, la plataforma de gestión humana de Tecolsoft</div></div></button>
+    <button class="step" data-go="3" aria-expanded="false"><div><h3>Vive el producto</h3><div class="muted">Una fricción, dos mejoras y cómo mediría cada una</div></div></button>
+    <button class="step" data-go="4" aria-expanded="false"><div><h3>Salida al mercado</h3><div class="muted">Primer cliente, primeros cinco pagos y qué no construir todavía</div></div></button>
+  </div>
+  <p class="note">Navega con los botones o con las flechas <kbd>←</kbd> <kbd>→</kbd> del teclado. Las etiquetas <span class="tag v" style="margin:0">Verificado</span> y <span class="tag i" style="margin:0">Hipótesis</span> separan lo que comprobé de lo que propongo validar.</p>
+</section>
+
+<!-- 1 -->
+<section data-t="1 · IA" data-s="90">
+  <div class="kicker">1 · IA en desarrollo</div>
+  <h2>Una sección animada del sitio de Tecolsoft, hecha con Claude Code y revisada por un agente auditor</h2>
+  <p class="lead">La tarea fue explicar paso a paso cómo funciona un bombeo solar, con dos versiones que avanzan solas y que la persona puede controlar con el dedo o el teclado.</p>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><span class="tag">Lo que hice yo</span><ul><li>Definí qué tenía que entender el cliente en cada paso</li><li>Partí el trabajo en tandas, cada una en su rama con su pull request</li><li>Revisé capturas en celular y escritorio y pedí los cambios</li><li>Decidí cuándo se unía a producción</li></ul></div>
+    <div class="card"><span class="tag">Lo que aportó la IA</span><ul><li>Escribió el código del dibujo, la animación y la accesibilidad</li><li>Escribió las pruebas de navegador de cada comportamiento</li><li>Un segundo agente hizo de auditor antes de unir</li></ul></div>
+    <div class="card ok"><span class="tag v">Cómo lo verifiqué</span><ul><li>Pruebas automáticas en el navegador que hacen clic de verdad</li><li>Integración continua en el pull request, sin push directo a la rama principal</li><li>Revisión visual mía antes de aprobar</li></ul></div>
+  </div>
+  <div class="card warn" style="margin-top:14px">
+    <h3>Lo que cambié del primer resultado</h3>
+    <p style="margin:0">La primera versión no pasó cuatro pruebas por un salto mínimo en el avance. Después el auditor encontró algo que yo no habría visto, y es que quien ya había visitado la página iba a ver el diseño nuevo con el estilo viejo durante una hora. La corrección fue versionar el estilo y el programa de la página antes de unir.</p>
+  </div>
+  <div class="links"><a href="https://www.tecolsoft.com/pages/asi-mostramos-tu-producto" target="_blank" rel="noopener">Ver la sección en vivo ↗</a></div>
+  <p class="note">Fuente: historial del repositorio del sitio, pull requests #64 a #66, diciembre de 2026. El repositorio es privado y se muestra en el video.</p>
+</section>
+
+<!-- 2 -->
+<section data-t="2 · SaaS" data-s="80">
+  <div class="kicker">2 · Experiencia en SaaS</div>
+  <h2>Folio, el expediente laboral completo, con trazabilidad y alertas antes de que algo venza</h2>
+  <p class="lead">Producto de Tecolsoft para el área de gestión humana. Complementa a Siigo, que solo cubre la nómina. Está en producción con su primer cliente desde octubre de 2026.</p>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><span class="tag">Lo que implementé</span><ul><li>Más de 30 módulos, entre ellos expediente, contratos, vacaciones, dotación, solicitudes con ANS, marcaciones y horas extra</li><li>Auditoría de cada consulta y firma electrónica con PDF sellado</li><li>199 pruebas unitarias, pruebas de integración y despliegue automático desde GitHub</li></ul></div>
+    <div class="card brand"><span class="tag">Decisiones de producto</span>
+      <div class="steps">
+        <button class="step" aria-expanded="false"><div><b>Complementar, no competir</b><div class="more">No reconstruimos la nómina. Leemos el Excel de Siigo, que el cliente ya usa, y resolvemos lo que Siigo no cubre.</div></div></button>
+        <button class="step" aria-expanded="false"><div><b>Lo sensible, separado</b><div class="more">Siete roles por responsabilidad. Salario y diagnóstico tienen permisos propios y cada acceso queda auditado.</div></div></button>
+        <button class="step" aria-expanded="false"><div><b>Nunca secuestrar datos</b><div class="more">En la consola de licencias, una licencia vencida pasa el sistema a solo lectura con aviso. Nunca borra ni bloquea los datos del cliente.</div></div></button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card ok"><span class="tag v">Resultado medido</span><div class="big">0 → 2 a 3</div><div class="muted">consultas comerciales por semana a través del sitio de Tecolsoft después del trabajo de SEO y contenido</div><div class="links"><a href="https://www.tecolsoft.com" target="_blank" rel="noopener">tecolsoft.com ↗</a></div></div>
+    <div class="card"><span class="tag v">Resultado de producto</span><div class="big">1</div><div class="muted">cliente en producción con Folio desde octubre de 2026, después de meses de uso interno</div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section data-t="3 · Producto" data-s="90">
+  <div class="kicker">3 · Vive el producto</div>
+  <h2>La fricción. El formulario cobra antes de entregar valor</h2>
+  <p class="lead">En get.badgeclaimed.com, para reclamar la insignia "Lifelong Learner" piden nombre, correo, cargo, sitio web, tema y una reflexión. Todo en inglés y para una insignia que emite la misma BadgeClaimed.</p>
+  <div class="links" style="margin-bottom:10px"><a href="https://get.badgeclaimed.com/" target="_blank" rel="noopener">get.badgeclaimed.com ↗</a><a href="https://www.badgeclaimed.com/" target="_blank" rel="noopener">badgeclaimed.com ↗</a></div>
+  <div class="toggle" role="group" aria-label="Comparar formulario">
+    <button type="button" data-form="hoy" aria-pressed="true">Hoy</button>
+    <button type="button" data-form="propuesta" aria-pressed="false">Propuesta</button>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="form" id="form"></div></div>
+    <div class="grid">
+      <div class="card brand"><span class="tag">Mejora A · la haría primero</span><h3>Perfil progresivo</h3><p style="margin:0">Para reclamar bastan nombre, correo y consentimiento. El cargo y el sitio web se piden después, en la página donde la persona acepta su insignia, cuando ya recibió algo.</p><p class="note"><b>Métrica:</b> envíos del formulario sobre visitas que lo empiezan, y tasa de aceptación de la insignia. Prueba A/B de dos semanas. Control: cuántos perfiles terminan con cargo completo.</p></div>
+      <div class="card"><span class="tag">Mejora B</span><h3>Versión en español según el idioma del navegador</h3><p style="margin:0">La red de CertiProf es fuerte en Latinoamérica y la página solo está en inglés.</p><p class="note"><b>Métrica:</b> conversión del formulario por idioma del navegador, antes y después.</p></div>
+    </div>
+  </div>
+  <div class="card warn" style="margin-top:14px"><span class="tag i">Hallazgo adicional</span> En la página principal, el bloque de confianza mostraba "Satisfaction 0.0" y el número de instituciones vacío. Si es un contador que no carga, es un arreglo de horas con impacto directo en la credibilidad.</div>
+  <p class="note">Observado el 6 de diciembre de 2026. La mejora A va primero porque toca el paso donde se pierde la gente y no exige traducir ni rediseñar.</p>
+</section>
+
+<!-- 4 -->
+<section data-t="4 · Mercado" data-s="65">
+  <div class="kicker">4 · Salida al mercado</div>
+  <h2>Primero los centros de formación que ya emiten certificaciones con CertiProf</h2>
+  <div class="grid g3" style="margin-top:8px">
+    <div class="card brand"><span class="tag">Cliente inicial</span><h3>Por qué ellos</h3><ul><li>Ya confían en la marca CertiProf</li><li>Tienen cursos propios sin credencial verificable</li><li>Emiten volumen cada mes, que es el perfil del plan Pro</li></ul></div>
+    <div class="card"><span class="tag">Primeros cinco pagos</span><h3>Venta directa, no pauta</h3><ul><li>Lista de centros activos y 20 conversaciones</li><li>Piloto con el plan gratuito sobre uno de sus cursos</li><li>Paso a Pro cuando superen 300 insignias o pidan la API</li></ul></div>
+    <div class="card warn"><span class="tag i">Qué esperaría para construir</span><ul><li>Integraciones con un LMS específico</li><li>Precios en moneda local</li><li>Funciones a la medida</li></ul><p class="note">Primero confirmar en las conversaciones qué les impide emitir hoy.</p></div>
+  </div>
+  <div class="card calc" style="margin-top:14px">
+    <h3>Embudo de los primeros cinco clientes</h3>
+    <p class="note" style="margin-top:0">Supuestos editables, para validar en las primeras conversaciones.</p>
+    <div class="grid g2">
+      <div>
+        <label>Centros contactados <input type="number" id="c0" value="40" min="1"></label>
+        <label>% que acepta reunión <input type="number" id="c1" value="50" min="0" max="100"></label>
+        <label>% que arranca piloto <input type="number" id="c2" value="50" min="0" max="100"></label>
+        <label>% que pasa a Pro <input type="number" id="c3" value="50" min="0" max="100"></label>
+      </div>
+      <div class="funnel" id="funnel" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="note">Los videos y la pauta en redes entran como segunda capa, para alimentar el embudo de get.badgeclaimed.com en eventos, cuando el mensaje ya esté validado con clientes que pagan.</p>
+</section>
+
+<!-- proyectos -->
+<section data-t="Proyectos" data-s="5">
+  <div class="kicker">Lo que he construido</div>
+  <h2>Proyectos de Tecolsoft y propios, con su estado real</h2>
+  <p class="lead">Los repositorios son privados porque algunos manejan datos de clientes. Puedo mostrar cualquiera en una llamada.</p>
+  <h3 style="margin-top:18px">De Tecolsoft</h3>
+  <div class="grid g3">
+    <div class="card ok"><span class="tag v">En producción</span><h3>Folio, gestión humana</h3><p class="muted" style="margin:0">Expediente laboral, contratos, solicitudes y marcaciones. Primer cliente desde octubre de 2026.</p></div>
+    <div class="card ok"><span class="tag v">En producción</span><h3>Sitio tecolsoft.com</h3><p class="muted" style="margin:0">SEO y contenido. De 0 a 2 o 3 consultas comerciales por semana.</p><div class="links"><a href="https://www.tecolsoft.com" target="_blank" rel="noopener">Ver sitio ↗</a></div></div>
+    <div class="card"><span class="tag">En construcción</span><h3>Tecolsoft One</h3><p class="muted" style="margin:0">Mesa de ayuda, equipos y proyectos en una sola base, para varios clientes.</p></div>
+    <div class="card"><span class="tag">En construcción</span><h3>Agente de inventario</h3><p class="muted" style="margin:0">Saca el inventario de cada equipo y lo envía a la plataforma.</p></div>
+    <div class="card"><span class="tag">Diseñada</span><h3>Consola de licencias</h3><p class="muted" style="margin:0">Licencias firmadas para todos los productos. Si vence, solo lectura, nunca bloqueo de datos.</p></div>
+    <div class="card"><span class="tag">En diseño</span><h3>ERP con facturación DIAN</h3><p class="muted" style="margin:0">Contabilidad, facturación electrónica, compras e inventarios.</p></div>
+    <div class="card"><span class="tag">Interno</span><h3>Cotizador y tableros Power BI</h3><p class="muted" style="margin:0">Cotizador de licencias y tableros de ejemplo con datos ficticios.</p></div>
+  </div>
+  <h3 style="margin-top:18px">Propios</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">MVP</span><h3>VehiControl</h3><p class="muted" style="margin:0">SaaS de mantenimiento vehicular para talleres. MVP listo, todavía sin clientes.</p></div>
+    <div class="card"><span class="tag">Uso propio</span><h3>Oficina de agentes</h3><p class="muted" style="margin:0">Tablero local para coordinar sesiones de Claude Code y sus aprobaciones.</p></div>
+    <div class="card"><span class="tag">Publicado</span><h3>Portafolio</h3><p class="muted" style="margin:0">Demos y proyectos reales.</p><div class="links"><a href="https://andres-rodriguez.pages.dev" target="_blank" rel="noopener">Ver portafolio ↗</a></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section data-t="Cómo usé IA" data-s="10">
+  <div class="kicker">Cómo usé IA en esta prueba</div>
+  <h2>Lo que cambié del primer resultado y por qué</h2>
+  <div class="tl card">
+    <div><b>Mi idea inicial</b><span>Conseguir los primeros clientes con videos y pauta en redes.</span></div>
+    <div><b>Lo que cambió</b><span>Al revisar la página confirmé que quien paga es la institución que emite. Pasé a venta directa a centros de formación y dejé la pauta como segunda capa.</span></div>
+    <div><b>Lo que verifiqué</b><span>La IA describió BadgeClaimed como "parecido a Credly" sin fuente. Lo tomé como hipótesis y lo confirmé recorriendo badgeclaimed.com y el flujo de get.badgeclaimed.com.</span></div>
+    <div><b>Lo que corregí</b><span>Separé consultas de clientes. El SEO trajo consultas, no ventas cerradas, y así lo presento.</span></div>
+  </div>
+  <p class="lead" style="margin-top:20px">Gracias por el espacio. Quedo atento.</p>
+</section>
+
+<div class="foot">
+  <button type="button" id="prev">← Anterior</button>
+  <button type="button" id="next" class="primary">Siguiente →</button>
+</div>
+</main>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section'));
+  var nav=document.getElementById('nav');
+  var cur=0;
+  secs.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.textContent=s.dataset.t;
+    b.addEventListener('click',function(){go(i)});
+    nav.appendChild(b);
+  });
+  function go(i){
+    cur=Math.max(0,Math.min(secs.length-1,i));
+    secs.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+    [].forEach.call(nav.children,function(b,j){b.setAttribute('aria-current',j===cur?'true':'false')});
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').textContent=cur===secs.length-1?'Volver al inicio':'Siguiente →';
+    var t=secs[cur].dataset.s;
+    document.getElementById('target').textContent='meta de esta parte: '+fmt(+t);
+    try{history.replaceState(null,'','#'+cur)}catch(e){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){go(cur===secs.length-1?0:cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT')return;
+    if(e.key==='ArrowRight')go(cur+1);
+    if(e.key==='ArrowLeft')go(cur-1);
+  });
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  [].forEach.call(document.querySelectorAll('.step:not([data-go])'),function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
+  });
+
+  // cronometro
+  function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+  var t0=null,timer=null,clock=document.getElementById('clock'),rb=document.getElementById('recBtn');
+  rb.onclick=function(){
+    if(timer){clearInterval(timer);timer=null;rb.textContent='Iniciar cronómetro';return}
+    t0=Date.now();rb.textContent='Detener';
+    timer=setInterval(function(){
+      var s=Math.floor((Date.now()-t0)/1000);
+      clock.textContent=fmt(s)+' / 6:00';
+      clock.classList.toggle('over',s>360);
+    },250);
+  };
+
+  // formulario hoy vs propuesta
+  var campos=[
+    ['Nombre completo','obligatorio',1,0],
+    ['Correo','obligatorio',1,0],
+    ['Qué te inspiró hoy','obligatorio',1,1],
+    ['Cargo (26 opciones)','obligatorio',1,1],
+    ['Sitio web','sin explicar para qué',0,1],
+    ['Una idea que vas a aplicar','opcional',0,1],
+    ['Acepto términos y privacidad','obligatorio',1,0]
+  ];
+  var form=document.getElementById('form');
+  function pinta(modo){
+    form.innerHTML='';
+    campos.forEach(function(c){
+      var d=document.createElement('div');
+      var movido=modo==='propuesta'&&c[3];
+      d.className='field'+(c[2]?' req':'')+(movido?' moved':'');
+      d.innerHTML='<span>'+c[0]+'</span><small>'+(movido?'pasa a la página de aceptación':c[1])+'</small>';
+      form.appendChild(d);
+    });
+    var n=campos.filter(function(c){return modo==='hoy'||!c[3]}).length;
+    var p=document.createElement('div');p.className='note';
+    p.textContent=n+' campos antes de recibir la insignia';
+    form.appendChild(p);
+  }
+  [].forEach.call(document.querySelectorAll('[data-form]'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('[data-form]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      pinta(b.dataset.form);
+    });
+  });
+  pinta('hoy');
+
+  // embudo
+  function embudo(){
+    var v=[0,1,2,3].map(function(i){return Math.max(0,+document.getElementById('c'+i).value||0)});
+    var r=v[0],m=r*v[1]/100,p=m*v[2]/100,c=p*v[3]/100;
+    var filas=[['Contactados',r],['Reuniones',m],['Pilotos',p],['Clientes Pro',c]];
+    var f=document.getElementById('funnel');f.innerHTML='';
+    filas.forEach(function(x){
+      var d=document.createElement('div');d.className='bar';
+      d.style.width=Math.max(18,r?x[1]/r*100:0)+'%';
+      d.textContent=x[0]+': '+Math.round(x[1]*10)/10;
+      f.appendChild(d);
+    });
+    var ing=document.createElement('div');ing.className='note';
+    ing.textContent='A USD 1.000 al año por cliente Pro: USD '+Math.round(c*1000).toLocaleString('es-CO')+' de ingreso anual recurrente.';
+    f.appendChild(ing);
+  }
+  [0,1,2,3].forEach(function(i){document.getElementById('c'+i).addEventListener('input',embudo)});
+  embudo();
+
+  var h=parseInt(location.hash.slice(1),10);
+  go(isNaN(h)?0:h);
+})();
+</script>
+</body>
+</html>
