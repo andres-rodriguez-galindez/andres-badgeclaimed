@@ -56,15 +56,18 @@
   .step[aria-expanded="true"] .more{display:block}
   .big{font-size:2.2rem;font-weight:800;line-height:1}
   .muted{color:var(--muted)}
-  .form{display:grid;gap:8px}
-  .field{border:1px dashed var(--line);border-radius:10px;padding:9px 12px;background:#fbfaff;display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
-  .field.req{border-style:solid}
-  .field small{color:var(--muted)}
-  .mock{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .mock-t{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .ctx{background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:9px 12px;font-weight:600;font-size:.93rem;margin-bottom:8px}
-  .events{display:grid;gap:4px;margin-top:10px;padding:10px 12px;border:1px solid #d9cdfb;border-radius:10px;font-size:.9rem}
-  .events span{color:var(--muted)}
+  .gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .gallery figure{margin:0}
+  .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in}
+  .shot:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+  .gallery figcaption{font-size:.82rem;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  dialog#lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
+  dialog#lb::backdrop{background:rgba(20,16,40,.82)}
+  .lb-in{position:relative;background:var(--card);border-radius:12px;padding:10px}
+  .lb-in img{display:block;max-width:calc(96vw - 20px);max-height:calc(94vh - 70px);height:auto;margin:0 auto}
+  .lb-in p{margin:8px 4px 0;font-size:.9rem;color:var(--muted)}
+  .lb-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.3rem;line-height:1;cursor:pointer}
   .fixes{padding-left:2.2em;margin:0}
   .fixes li{margin:.4em 0}
   .calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:.95rem}
@@ -151,39 +154,26 @@
 <section data-t="Pregunta 3" data-s="90">
   <div class="card ask"><span class="tag">Lo que me pidieron</span><p>“Solicita una insignia en get.badgeclaimed.com, muestra un punto de fricción que encontraste y propón dos mejoras. Di cuál harías primero y cómo medirías su efecto.”</p></div>
   <div class="kicker">3 · Vive el producto</div>
-  <h2>El formulario no dice de dónde viene la insignia</h2>
+  <h2>Para tener la insignia hay que reclamarla cuatro veces</h2>
   <div class="links" style="margin:0 0 14px"><a href="https://get.badgeclaimed.com/" target="_blank" rel="noopener">get.badgeclaimed.com ↗</a></div>
-  <div class="card warn"><span class="tag i">Fricción</span><p style="margin:0">El formulario pregunta 'What inspired you today?' como si vinieras de un evento, pero la misma página dice que la insignia no verifica asistencia. Quien llega desde afuera no tiene contexto, no hay próximos eventos y no hay español.</p></div>
+  <div class="card warn"><span class="tag i">Fricción</span><p style="margin:0">Reclamar en la página, otra página, formulario, correo y 'Get this badge'. Al final piden país, contraseña y aceptar términos otra vez, y las casillas de aceptar no se ven sobre el fondo oscuro. Ahí me detuve.</p></div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="mock" lang="en"><div class="mock-t">Hoy</div>
-      <div class="form">
-        <div class="field req"><span>What inspired you today?</span></div>
-        <div class="field"><span>One idea you will apply</span><small>optional</small></div>
-        <div class="field req"><span>Full name</span></div>
-        <div class="field req"><span>Email</span></div>
-        <div class="field req"><span>Job title</span></div>
-        <div class="field req"><span>I agree to the terms</span></div>
-        <div class="field"><span>Send me news</span><small>optional</small></div>
-      </div>
-    </div>
-    <div class="mock"><div class="mock-t">Propuesta</div>
-      <div class="ctx">Insignia del evento «Nombre del evento» · fecha</div>
-      <div class="form">
-        <div class="field req"><span>¿Qué te inspiró hoy?</span></div>
-        <div class="field"><span>Una idea que vas a aplicar</span><small>opcional</small></div>
-        <div class="field req"><span>Nombre completo</span></div>
-        <div class="field req"><span>Correo</span></div>
-        <div class="field req"><span>Cargo</span></div>
-        <div class="field req"><span>Acepto los términos</span></div>
-        <div class="field"><span>Quiero recibir noticias</span><small>opcional</small></div>
-      </div>
-      <div class="events"><b>Próximos eventos</b><span>Evento · fecha</span><span>Evento · fecha</span></div>
-    </div>
+    <div class="card brand"><span class="tag">Mejora 1 · la haría primero</span><p style="margin:0">Aceptar la insignia en un clic desde el correo y pedir la cuenta después, sin contraseña. Arreglar el contraste de las casillas.</p><p class="note"><b>Métrica:</b> % de insignias emitidas que se aceptan y % que se comparten en LinkedIn.</p></div>
+    <div class="card"><span class="tag">Mejora 2</span><p style="margin:0">Exigir al menos una frase de reflexión. Hoy la insignia se emite sin ella, aunque sus criterios la piden.</p><p class="note"><b>Métrica:</b> % de envío del formulario antes y después, e insignias que cumplen el criterio (meta 100 %).</p></div>
   </div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card brand"><span class="tag">Mejora 1 · la haría primero</span><p style="margin:0">Decir de qué evento o actividad viene la insignia y mostrar los próximos eventos.</p><p class="note"><b>Métrica:</b> % de quienes empiezan el formulario y lo envían, prueba A/B de dos semanas.</p></div>
-    <div class="card"><span class="tag">Mejora 2</span><p style="margin:0">Versión en español según el idioma del navegador.</p><p class="note"><b>Métrica:</b> conversión por idioma, antes y después.</p></div>
+  <h3 style="margin-top:22px">Evidencia del recorrido</h3>
+  <div class="gallery">
+    <figure><button type="button" class="shot" data-full="evidencias/01-pagina-inicial.jpg"><img src="evidencias/01-pagina-inicial.jpg" alt="Página inicial de get.badgeclaimed.com con el botón Claim Your Free Badge" loading="lazy" decoding="async"></button><figcaption>1. Página inicial</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/02-segunda-pagina.jpg"><img src="evidencias/02-segunda-pagina.jpg" alt="Segunda página de la insignia Lifelong Learner con otro botón para reclamarla" loading="lazy" decoding="async"></button><figcaption>2. Segunda página</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/03-formulario.jpg"><img src="evidencias/03-formulario.jpg" alt="Formulario para reclamar la insignia con tema, idea opcional, nombre, correo, cargo y casillas" loading="lazy" decoding="async"></button><figcaption>3. Formulario</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/04-confirmacion.jpg"><img src="evidencias/04-confirmacion.jpg" alt="Página de confirmación que avisa que la insignia llegó por correo" loading="lazy" decoding="async"></button><figcaption>4. Confirmación</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/05-correo-gmail.jpg"><img src="evidencias/05-correo-gmail.jpg" alt="Correo en Gmail con el botón Claim your badge here" loading="lazy" decoding="async"></button><figcaption>5. Correo en Gmail</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/06-pagina-insignia.jpg"><img src="evidencias/06-pagina-insignia.jpg" alt="Página de la insignia emitida con el botón Get this badge" loading="lazy" decoding="async"></button><figcaption>6. Página de la insignia</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/07-criterios.jpg"><img src="evidencias/07-criterios.jpg" alt="Criterios de la insignia, que exigen una reflexión corta" loading="lazy" decoding="async"></button><figcaption>7. Criterios que piden reflexión</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/08-completar-perfil.jpg"><img src="evidencias/08-completar-perfil.jpg" alt="Pantalla para completar el perfil con país, contraseña y términos" loading="lazy" decoding="async"></button><figcaption>8. Completar perfil</figcaption></figure>
+    <figure><button type="button" class="shot" data-full="evidencias/09-casillas-invisibles.png"><img src="evidencias/09-casillas-invisibles.png" alt="Casillas de aceptar que no se ven sobre el fondo oscuro" loading="lazy" decoding="async"></button><figcaption>9. Casillas invisibles</figcaption></figure>
   </div>
+  <dialog id="lb" aria-label="Imagen ampliada"><div class="lb-in"><button type="button" class="lb-x" aria-label="Cerrar">×</button><img id="lbImg" alt=""><p id="lbCap"></p></div></dialog>
 </section>
 
 <!-- 4 -->
@@ -240,6 +230,7 @@
   <div class="kicker">Cómo usé IA en esta prueba</div>
   <h2>Lo que cambié del primer resultado y por qué</h2>
   <ol class="card fixes">
+    <li>La IA concluyó que el correo no traía botón para aceptar. Lo comprobé con un segundo correo en Gmail: sí lo trae, el servicio temporal lo ocultaba. Corregí el hallazgo antes de presentarlo.</li>
     <li>Mi idea inicial era conseguir clientes con pauta. Al revisar la página vi que paga quien emite y cambié a venta directa.</li>
     <li>La IA dijo que el formulario pedía sitio web. Lo comprobé en la página, no lo pide, y lo corregí.</li>
     <li>La primera versión de la pregunta 1 contaba un trabajo pasado. La cambié por una corrección en vivo, que es lo que piden.</li>
@@ -279,7 +270,7 @@
   document.getElementById('prev').onclick=function(){go(cur-1)};
   document.getElementById('next').onclick=function(){go(cur===secs.length-1?0:cur+1)};
   document.addEventListener('keydown',function(e){
-    if(e.target.tagName==='INPUT')return;
+    if(e.target.tagName==='INPUT'||lb.open)return;
     if(e.key==='ArrowRight')go(cur+1);
     if(e.key==='ArrowLeft')go(cur-1);
   });
@@ -287,6 +278,19 @@
   [].forEach.call(document.querySelectorAll('.step:not([data-go])'),function(b){
     b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
   });
+
+  // galeria
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  [].forEach.call(document.querySelectorAll('.shot'),function(b){
+    b.addEventListener('click',function(){
+      var im=b.querySelector('img');
+      lbImg.src=b.dataset.full;lbImg.alt=im.alt;
+      lbCap.textContent=b.parentNode.querySelector('figcaption').textContent;
+      lb.showModal();
+    });
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+  lb.querySelector('.lb-x').addEventListener('click',function(){lb.close()});
 
   // cronometro
   function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
